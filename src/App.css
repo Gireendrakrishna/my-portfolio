@@ -1,0 +1,115 @@
+/* Global styles */
+body {
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  background: #2e2e2e; /* solid grey background */
+  color: #ffffff; /* white text */
+}
+
+.app {
+  text-align: center;
+  padding: 20px;
+}
+
+/* Header */
+header {
+  margin-bottom: 40px;
+}
+
+header h1 {
+  font-size: 2.5rem;
+  background: linear-gradient(90deg, #00f260, #0575e6); /* keep gradient */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 10px;
+  text-shadow: 0 3px 6px rgba(0, 0, 0, 0.8); /* dark shadow for contrast */
+}
+
+header p {
+  font-size: 1.2rem;
+  color: #f1f1f1; /* white-grey text */
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.7);
+}
+
+/* Cards container */
+.cards-container {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* Card styles */
+.card {
+  background: #3a3a3a; /* lighter grey for contrast */
+  border-radius: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+  width: 260px;
+  padding: 18px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Glowing gradient accent on hover */
+.card::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 180deg at 50% 50%,
+    #ff512f,
+    #dd2476,
+    #24c6dc,
+    #514a9d,
+    #ff512f
+  );
+  filter: blur(40px);
+  opacity: 0;
+  transition: opacity 0.4s ease-in-out;
+}
+
+.card:hover::before {
+  opacity: 0.4;
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.05);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.7);
+}
+
+/* Card image */
+.card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 12px;
+  margin-bottom: 15px;
+  z-index: 1;
+  position: relative;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+}
+
+/* Card text */
+.card h3 {
+  font-size: 1.4rem;
+  margin-bottom: 10px;
+  background: linear-gradient(90deg, #24c6dc, #fad0c4); /* keep gradient */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  z-index: 1;
+  position: relative;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8); /* dark shadow */
+}
+
+.card p {
+  font-size: 1rem;
+  color: #ffffff; /* pure white text */
+  z-index: 1;
+  position: relative;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
